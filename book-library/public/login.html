@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>登录 - 我的书库</title>
+<link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+<div class="container login-box">
+  <h1>我的书库</h1>
+  <form id="login-form">
+    <input type="password" id="password" placeholder="请输入密码" required autofocus />
+    <button type="submit">登录</button>
+  </form>
+  <p id="error-msg" class="error"></p>
+</div>
+<script>
+document.getElementById('login-form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const password = document.getElementById('password').value;
+  const res = await fetch('/api/login', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ password }),
+  });
+  if (res.ok) {
+    window.location.href = '/';
+  } else {
+    document.getElementById('error-msg').textContent = '密码错误';
+  }
+});
+</script>
+</body>
+</html>

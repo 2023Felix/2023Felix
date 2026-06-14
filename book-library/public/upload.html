@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>上传新书 - 我的书库</title>
+<link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>上传新书</h1>
+    <a href="/" class="btn-outline">返回列表</a>
+  </header>
+  <form id="upload-form">
+    <label>书名 *<input type="text" id="title" required /></label>
+    <label>作者<input type="text" id="author" /></label>
+    <label>文件 *<input type="file" id="file" required /></label>
+    <button type="submit">上传</button>
+  </form>
+  <p id="status-msg"></p>
+</div>
+<script src="/app.js"></script>
+<script>
+document.getElementById('upload-form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const title = document.getElementById('title').value;
+  const author = document.getElementById('author').value;
+  const file = document.getElementById('file').files[0];
+  const statusMsg = document.getElementById('status-msg');
+
+  if (!file) return;
+
+  const formData = new FormData();
+  formData.append('title', title);
+  formData.append('author', author);
+  formData.append('file', file);
+
+  statusMsg.textContent = '上传中...';
+
+  const res = await fetch('/api/upload', { method: 'POST', body: formData });
+
+  if (res.ok) {
+    statusMsg.textContent = '上传成功!';
+    window.location.href = '/';
+  } else {
+    statusMsg.textContent = '上传失败,请重试。';
+  }
+});
+</script>
+</body>
+</html>
